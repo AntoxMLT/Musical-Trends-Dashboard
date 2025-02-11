@@ -1,11 +1,9 @@
 # 🎵**EXPLORATEUR DES MUSIQUES SUR SPOTIFY** 🎵
 
-**Cours :** SEP0803 - Management de projets digitaux
+**Cours :** SEP0803 - Management de projets digitaux 
 
 # 📌 **Projet** 
 Création d'un algorithme permettant d'explorer les caractéristique de vos chansons et artistes préférés (tempo, tonalité, genre, nom de l'album etc...)
-
-**Fonctionnalités**
 
 - [x] **Fonctionnalité 1** (1er sprint, 13/02/2025) - L'utilisateur peut chercher un morceau par nom de l'artiste ou de la chanson et affiche les principales caractéristiques du morceau.
 
