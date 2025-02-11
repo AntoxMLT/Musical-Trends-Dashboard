@@ -1,9 +1,16 @@
-# 🎵**EXPLORATEUR DE MUSIQUES SUR SPOTIFY** 🎵
+# 🎵**EXPLORATEUR DES MUSIQUES SUR SPOTIFY** 🎵
 
 **Cours :** SEP0803 - Management de projets digitaux
 **Diplômes :** Masters APE-SEP, MA-SEP, 1ère année.
 
-# **Description des variables**
+# **Projet** 
+Création d'un algorithme permettant d'explorer les caractéristique de vos chansons et vos artistes préférées (tempo, tonalité, genre, nom de l'album etc...)
+
+**Fonctionnalités**
+
+- [x] Fonctionnalité 1 (1er sprint, 13/02/2025) - L'utilisateur peut chercher un morceau par nom de l'artiste ou de la chanson et affiche les principales caractéristiques du morceau.
+
+# 📊 **Description des variables** 
 
 * `track_id` :  ID unique de la chanson ;
 * `track_name` :  nom de la chanson ;
@@ -35,3 +42,11 @@
 # **Structure du dépôt**
 
 📂 data/ : contient le fichier de la base de donnée au format .csv
+📂 script/ : contient le script python de l'algorithme
+
+# **Équipe**
+
+Antonin MOUILLET (SEP APE)
+Jean-Marc OUATTARA (SEP APE)
+Séphora MOSBAH (SEP APE)
+Simon MALHEY (SEP MA)
