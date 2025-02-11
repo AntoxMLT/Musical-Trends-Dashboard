@@ -2,7 +2,7 @@
 
 **Cours :** SEP0803 - Management de projets digitaux
 
-# **Projet** 
+# 📌 **Projet** 
 Création d'un algorithme permettant d'explorer les caractéristique de vos chansons et vos artistes préférées (tempo, tonalité, genre, nom de l'album etc...)
 
 **Fonctionnalités**
@@ -37,6 +37,9 @@ Création d'un algorithme permettant d'explorer les caractéristique de vos chan
 * `duration_ms` : durée de la chanson en millisecondes ;
 * `language` : langue des paroles ;
 
+# **Source**
+
+https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-01-21
 
 # **Structure du dépôt**
 
