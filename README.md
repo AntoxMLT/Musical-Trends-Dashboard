@@ -46,7 +46,7 @@ Création d'un algorithme permettant d'explorer les caractéristique de vos chan
 
 # **Équipe**
 
-Antonin MOUILLET (SEP APE)
-Jean-Marc OUATTARA (SEP APE)
-Séphora MOSBAH (SEP APE)
-Simon MALHEY (SEP MA)
+- Antonin MOUILLET (SEP APE)
+- Jean-Marc OUATTARA (SEP APE)
+- Séphora MOSBAH (SEP APE)
+- Simon MALHEY (SEP MA)
