@@ -14,7 +14,6 @@ Création d'un algorithme permettant d'explorer les caractéristique de vos chan
 * `track_id` :  ID unique de la chanson ;
 * `track_name` :  nom de la chanson ;
 * `track_artist` : artiste de la chanson ;
-* `lyrics` :  paroles de la chanson ;
 * `track popularity` : popularité de la chanson (0-100) où 100 c'est très populaire ;
 * `track_album_id` : ID unique de l'album ;
 * `track_album_name` : nom de l'album de la chanson ;
@@ -35,7 +34,6 @@ Création d'un algorithme permettant d'explorer les caractéristique de vos chan
 * `valence` : une mesure de 0,0 à 1,0 décrivant la positivité musicale transmise par une piste. Les morceaux ayant une valence élevée sonnent plus positivement (par exemple, heureux, gai, euphorique), tandis que les morceaux ayant une valence faible sonnent plus négativement (par exemple, triste, déprimé, en colère) ;
 * `tempo` : le tempo global estimé d'une piste en battements par minute (BPM). Dans la terminologie musicale, le tempo est la vitesse ou le rythme d'un morceau donné et découle directement de la durée moyenne des battements ;
 * `duration_ms` : durée de la chanson en millisecondes ;
-* `language` : langue des paroles ;
 
 # **Source**
 
