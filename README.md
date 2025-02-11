@@ -1,7 +1,6 @@
 # 🎵**EXPLORATEUR DES MUSIQUES SUR SPOTIFY** 🎵
 
 **Cours :** SEP0803 - Management de projets digitaux
-**Diplômes :** Masters APE-SEP, MA-SEP, 1ère année.
 
 # **Projet** 
 Création d'un algorithme permettant d'explorer les caractéristique de vos chansons et vos artistes préférées (tempo, tonalité, genre, nom de l'album etc...)
@@ -41,7 +40,7 @@ Création d'un algorithme permettant d'explorer les caractéristique de vos chan
 
 # **Structure du dépôt**
 
-📂 data/ : contient le fichier de la base de donnée au format .csv
+📂 data/ : contient le fichier de la base de donnée au format .csv  
 📂 script/ : contient le script python de l'algorithme
 
 # **Équipe**
