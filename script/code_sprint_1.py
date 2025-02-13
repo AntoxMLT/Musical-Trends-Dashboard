@@ -9,7 +9,7 @@ print(df_song.head())
 df_song = df_song.drop_duplicates()
 
 # Titre de l'interface
-st.title("🎵 Explorateur des chansons présentent sur Spotify ")
+st.title("🎵 Explorateur de chansons présentes sur Spotify ")
 # presentaion
 st.write("Bienvenue sur l'outil d'exploration des chansons répertoriées sur Spotify. Vous pouvez rechercher un morceau ou un artiste pour obtenir des détails sur ses caractéristiques musicales.")
 
