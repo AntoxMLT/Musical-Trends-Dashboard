@@ -1,13 +1,13 @@
-# 🎵**EXPLORATEUR DES MUSIQUES SUR SPOTIFY** 🎵
+# 🎵**Melodic Explorer** 🎵
 
-**Cours :** SEP0803 - Management de projets digitaux 
+**Course :** SEP0803 - Management de projets digitaux 
 
-# 📌 **Projet** 
-Création d'un algorithme permettant d'explorer les caractéristique de vos chansons et artistes préférés (tempo, tonalité, genre, nom de l'album etc...)
+# 📌 **Project** 
+Algorithm that can allow you to explore audio caracteristics of your favorites artists and tracks (tempo, danceability, genre, key, album name etc...)
 
-- [x] **Fonctionnalité 1** (1er sprint, 13/02/2025) - L'utilisateur peut chercher un morceau par nom de l'artiste ou de la chanson et affiche les principales caractéristiques du morceau.
+- [x] **1st Fonctionnality** (1st sprint, 13/02/2025) - The user can browse a track by it's artist name ou track name and shows the audio caracteristics of the track.
 
-# 📊 **Description des variables** 
+# 📊 **Description of variables** 
 
 * `track_id` :  song unique ID ;
 * `track_name` :  song Name ;
@@ -33,18 +33,20 @@ Création d'un algorithme permettant d'explorer les caractéristique de vos chan
 * `tempo` : the overall estimated tempo of a track in beats per minute (BPM). In musical terminology, tempo is the speed or pace of a given piece and derives directly from the average beat duration. ;
 * `duration_ms` : duration of song in milliseconds ;
 
-# **Source**
+# **Dataset**
 
-Vous pouvez retrouver la base de données ici : https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-01-21
+You can find the dataset here : https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-01-21
 
-# **Structure du dépôt**
+It is under license Creative Commons Zero v1.0 Universal
 
-📂 data/ : contient le fichier de la base de donnée au format .csv  
-📂 script/ : contient le script python de l'algorithme
+# **Repository structure**
 
-# **Équipe**
+📂 data/ : contains the dataset in .csv format 
+📂 script/ : contains the algorithm script
 
-- Antonin MOUILLET (SEP APE)
-- Jean-Marc OUATTARA (SEP APE)
-- Séphora MOSBAH (SEP APE)
-- Simon MALHEY (SEP MA)
+# **Team**
+
+- Antonin MOUILLET 
+- Jean-Marc OUATTARA 
+- Séphora MOSBAH 
+- Simon MALHEY 
