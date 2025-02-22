@@ -42,7 +42,7 @@ It is under license Creative Commons Zero v1.0 Universal
 # **Repository structure**
 
 📂 data/ : contains the dataset in .csv format 
-📂 script/ : contains the algorithm script
+📂 src/ : contains the algorithm script
 
 # **Team**
 
