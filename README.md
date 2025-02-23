@@ -5,7 +5,8 @@
 # 📌 **Project** 
 Algorithm that can allow you to explore audio caracteristics of your favorites artists and tracks (tempo, danceability, genre, key, album name etc...)
 
-- [x] **1st Fonctionnality** (1st sprint, 13/02/2025) - The user can browse a track by it's artist name ou track name and shows the audio caracteristics of the track.
+- [x] **Feature 1** (1st sprint, 02/13/2025) - The user can browse a track by it's artist name ou track name and shows the audio caracteristics of the track.
+- [x] **Feature 2** (2nd sprint, 02/27/2025) - The algorithm can allow you to see the artist Top 5 or songs from 2018 to 2020 and also analyse every genre (Rock, Pop, EDM, Rap, Latin)
 
 # 📊 **Description of variables** 
 
