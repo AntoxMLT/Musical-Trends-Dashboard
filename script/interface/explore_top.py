@@ -1,53 +1,61 @@
 import streamlit as st
 import pandas as pd
-
+from functions.data_processing import load_data
 
 def display_top_artists():
-    """Displays the top artists for 2018, 2019, and 2020."""
-    st.subheader("🎤 Top Artists")
-    tab_2020, tab_2019, tab_2018 = st.tabs(["2020", "2019", "2018"])
-
-    top_artists = {
-        "2020": ["Bad Bunny", "Drake", "J Balvin", "Juice WRLD", "The Weeknd"],
-        "2019": ["Post Malone", "Billie Eilish", "Ariana Grande", "Ed Sheeran", "Bad Bunny"],
-        "2018": ["Drake", "Post Malone", "XXXTENTACION", "J Balvin", "Ed Sheeran"]
-    }
-
-    for year, tab in zip(top_artists.keys(), [tab_2020, tab_2019, tab_2018]):
-        with tab:
-            df_artists = pd.DataFrame(top_artists[year], columns=[f"Top Artists {year}"])
-            df_artists.index = df_artists.index + 1
-            st.dataframe(df_artists)
-
+    """Displays the top artists from the dataset with a year filter."""
+    st.subheader("Top Artists")
+    df = load_data("../data/spotify_songs.csv")
+    years = [2018, 2019, 2020]
+    selected_year = st.selectbox("Choose a year:", years)
+    df_filtered = df[df["playlist_year"] == selected_year]
+    
+    top_artists = df_filtered.groupby("track_artist")["track_popularity"].mean().nlargest(5).index.tolist()
+    df_artists = pd.DataFrame(top_artists, columns=["Top Artists"])
+    st.dataframe(df_artists.reset_index(drop=True))  # Suppression de l'index
 
 def display_top_songs():
-    """Displays the top songs for 2018, 2019, and 2020."""
-    st.subheader("🎵 Top Songs")
-    tab_2020, tab_2019, tab_2018 = st.tabs(["2020", "2019", "2018"])
+    """Displays the top songs from the dataset with a year filter."""
+    st.subheader("Top Songs")
+    df = load_data("../data/spotify_songs.csv")
+    years = [2018, 2019, 2020]
+    selected_year = st.selectbox("Choose a year:", years)
+    df_filtered = df[df["playlist_year"] == selected_year]
+    
+    top_songs = df_filtered.nlargest(5, "track_popularity")[["track_name", "track_artist", "track_popularity"]]
+    df_songs = top_songs.rename(columns={
+        "track_name": "Song",
+        "track_artist": "Artist",
+        "track_popularity": "Popularity"
+    })
+    st.dataframe(df_songs.reset_index(drop=True))  # Suppression de l'index
 
-    top_songs = {
-        "2020": ["Blinding Lights - The Weeknd", "Dance Monkey - Tones And I", "The Box - Roddy Ricch",
-                 "Roses – Imanbek Remix - SAINt JHN", "Don’t Start Now - Dua Lipa"],
-        "2019": ["Señorita - Camila Cabello, Shawn Mendes", "bad guy - Billie Eilish",
-                 "Sunflower - Post Malone, Swae Lee", "7 Rings - Ariana Grande",
-                 "Old Town Road - Remix - Lil Nas X, Billy Ray Cyrus"],
-        "2018": ["God's Plan - Drake", "SAD! - XXXTENTACION", "rockstar (feat. 21Savage) - Post Malone",
-                 "Psycho (feat. Ty Dolla $ign) – Post Malone", "In My Feelings – Drake"]
-    }
-
-    for year, tab in zip(top_songs.keys(), [tab_2020, tab_2019, tab_2018]):
-        with tab:
-            df_songs = pd.DataFrame(top_songs[year], columns=[f"Top Songs {year}"])
-            df_songs.index = df_songs.index + 1
-            st.dataframe(df_songs)
-
+def display_top_by_genre():
+    """Displays the top songs by genre from the dataset with a year filter."""
+    st.subheader("Top Songs by Genre")
+    df = load_data("../data/spotify_songs.csv")
+    genres = df["playlist_genre"].unique().tolist()
+    selected_genre = st.selectbox("Choose a genre:", genres)
+    years = [2018, 2019, 2020]
+    selected_year = st.selectbox("Choose a year:", years)
+    
+    top_songs_by_genre = df[(df["playlist_genre"] == selected_genre) & (df["playlist_year"] == selected_year)]
+    top_songs_by_genre = top_songs_by_genre.nlargest(10, "track_popularity")[["track_name", "track_artist", "track_popularity"]]
+    df_genre_songs = top_songs_by_genre.rename(columns={
+        "track_name": "Song",
+        "track_artist": "Artist",
+        "track_popularity": "Popularity"
+    })
+    st.dataframe(df_genre_songs.reset_index(drop=True))  # Suppression de l'index
 
 def display_explore_top():
     """Displays the top explorer section and calls the appropriate function based on user choice."""
-    st.title("📊 Explore a Top")
-    top_choice = st.selectbox("Choose a top:", ["Top Artists", "Top Songs"])
-
+    st.title("Explore a Top")
+    top_choice = st.selectbox("Choose a top:", ["Top Artists", "Top Songs", "Top Songs by Genre"])
+    
     if top_choice == "Top Artists":
         display_top_artists()
     elif top_choice == "Top Songs":
         display_top_songs()
+    elif top_choice == "Top Songs by Genre":
+        display_top_by_genre()
