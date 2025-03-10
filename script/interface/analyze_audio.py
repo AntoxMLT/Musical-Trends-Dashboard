@@ -1,5 +1,10 @@
 import streamlit as st
 import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import plotly.express as px
+
+from functions.data_processing import load_data
 
 def display_analyze_top_5(df):
     """Displays the analysis of top 5 streamed songs for 2018, 2019, and 2020."""
@@ -76,12 +81,36 @@ def display_analyze_by_genre(df):
             st.write(f"### Average values for {genre.capitalize()} genre")
             st.dataframe(mean_df)
 
-def display_analyze_audio(df):
-    """Displays the audio analysis section and calls the appropriate function based on user choice."""
-    st.title("📊 Audio Feature Analysis")
-    analysis_choice = st.selectbox("Choose an option:", ["Analyze by Genre", "Analyze Top 5"])
 
-    if analysis_choice == "Analyze Top 5":
-        display_analyze_top_5(df)
-    elif analysis_choice == "Analyze by Genre":
-        display_analyze_by_genre(df)
+def plot_genre_distribution(df):
+    """Displays an interactive bar chart of song distribution by genre with a year filter and percentages."""
+    st.subheader("🎵 Song Distribution by Genre")
+    
+    years = [2018, 2019, 2020]
+    selected_year = st.selectbox("Choose a year:", years)
+    
+    df_filtered = df[df["playlist_year"] == selected_year]
+    genre_counts = df_filtered["playlist_genre"].value_counts().reset_index()
+    genre_counts.columns = ["Genre", "Number of Songs"]
+    
+    # Calculate percentages
+    total_songs = genre_counts["Number of Songs"].sum()
+    genre_counts["Percentage"] = (genre_counts["Number of Songs"] / total_songs) * 100
+    genre_counts["Label"] = genre_counts.apply(lambda row: f"{row['Genre']} ({row['Percentage']:.1f}%)", axis=1)
+    
+    fig = px.bar(genre_counts, x="Number of Songs", y="Label", orientation='h',
+                 title=f"Song Distribution by Genre in {selected_year}", color="Number of Songs",
+                 color_continuous_scale="blues")
+    st.plotly_chart(fig)
+
+def display_analyze_audio(df):
+    """Displays the audio analysis section with interactive visualizations."""
+    st.title("📊 Audio Characteristics Analysis")
+    analysis_choice = st.selectbox("Choose an option:", ["Genre Analysis", "Evolution Analysis", "Visualizations"])
+    
+    if analysis_choice == "Genre Analysis":
+        plot_genre_distribution(df)
+    elif analysis_choice == "Evolution Analysis":
+        plot_song_evolution(df)
+    elif analysis_choice == "Visualizations":
+        plot_genre_distribution(df)
