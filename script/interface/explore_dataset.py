@@ -16,12 +16,12 @@ def display_explore_dataset():
     st.sidebar.header("Menu")
     sidebar_choice = st.sidebar.selectbox(
         "What would you like to do?",
-        ["Home", "Explore a Top", "Analyze Audio Features"],
+        ["Explore Dataset", "Explore a Top", "Analyze Audio Features"],
         index=0  # Home is selected by default
     )
 
     # Display correct page based on user choice
-    if sidebar_choice == "Home":
+    if sidebar_choice == "Explore Dataset":
         display_home(df_songs)
     elif sidebar_choice == "Explore a Top":
         display_explore_top()
@@ -44,7 +44,7 @@ def display_home(df):
             st.dataframe(results[['track_name', 'track_artist', 'track_album_name', 'energy', 'loudness', 'tempo',
                                   'danceability']])
         else:
-            st.write("❌ No results found.")
+            st.write("❌ No results found. Please enter a new search.")
 
     # Dataset description
     st.write("### ℹ️ Description of Musical Variables")
@@ -62,4 +62,3 @@ def display_home(df):
     st.write("\n**ℹ️ About this tool**")
     num_songs = len(df)
     st.write(f"This explorer contains {num_songs} different tracks from various musical genres.")
-
