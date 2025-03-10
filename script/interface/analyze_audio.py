@@ -4,13 +4,12 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import plotly.express as px
 
-from functions.data_processing import load_data
+# Fonction pour analyser le top 5
 
 def display_analyze_top_5(df):
-    """Displays the analysis of top 5 streamed songs for 2018, 2019, and 2020."""
     st.subheader("🌍 Top 5 Analysis")
     tabs = st.tabs(["2020", "2019", "2018"])
-
+    
     top_songs = {
         "2020": [
             ("Blinding Lights", "The Weeknd"),
@@ -34,53 +33,56 @@ def display_analyze_top_5(df):
             ("In My Feelings", "Drake")
         ]
     }
-
+    
+    yearly_averages = []
+    
     for year, tab in zip(top_songs.keys(), tabs):
         with tab:
-            filtered_df = df[
-                df[['track_name', 'track_artist']].apply(tuple, axis=1).isin(top_songs[year])].drop_duplicates(
-                subset=["track_name", "track_artist"])
-
-            # Assign ranking order
+            filtered_df = df.drop_duplicates(subset=["track_name", "track_artist"])
+            filtered_df = filtered_df[filtered_df[['track_name', 'track_artist']].apply(tuple, axis=1).isin(top_songs[year])]
             ranking_order = {song[0]: idx + 1 for idx, song in enumerate(top_songs[year])}
             filtered_df["Ranking"] = filtered_df["track_name"].map(ranking_order)
-
-            # Sort and reset index
             filtered_df_sorted = filtered_df.sort_values(by="Ranking").reset_index(drop=True)
-
-            # Display data
+            
             st.write(f"### 🌍 Top 5 Global {year}")
-            st.write(f"#### Most streamed songs in {year}")
             st.dataframe(filtered_df_sorted[['Ranking', 'track_name', 'track_artist', 'tempo', 'energy', 'loudness', 'danceability']])
+            
+            mean_values = filtered_df_sorted[['energy', 'danceability', 'tempo']].mean()
+            
+            for col in ["energy", "tempo", "danceability"]:
+                if st.checkbox(f"Show average {col.capitalize()}", key=f"{col}_{year}"):
+                    st.write(f"Average {col} for {year}: {mean_values[col]:.2f}")
+            
+            yearly_averages.append({"year": int(year), **mean_values.to_dict()})
+    
+    averages_df = pd.DataFrame(yearly_averages)
+    plot_evolution(averages_df)
+    plot_tempo_evolution(averages_df)
 
-            # Show averages
-            show_avg_energy = st.checkbox("Show average Energy", key=f"energy_{year}")
-            show_avg_tempo = st.checkbox("Show average Tempo", key=f"tempo_{year}")
+def plot_evolution(averages_df):
+    fig = px.line(
+        averages_df.sort_values(by="year"), x="year", y=["energy", "danceability"],
+        title="Evolution of Energy and Danceability", markers=True
+    )
+    st.plotly_chart(fig, use_container_width=True)
 
-            if show_avg_energy:
-                mean_energy = filtered_df_sorted["energy"].mean()
-                st.write(f"Average energy for selected songs in {year}: {mean_energy:.2f}")
-
-            if show_avg_tempo:
-                mean_tempo = filtered_df_sorted["tempo"].mean()
-                st.write(f"Average tempo for selected songs in {year}: {mean_tempo:.2f}")
+def plot_tempo_evolution(averages_df):
+    fig = px.line(
+        averages_df.sort_values(by="year"), x="year", y="tempo",
+        title="Evolution of Tempo (BPM)", markers=True
+    )
+    st.plotly_chart(fig, use_container_width=True)
 
 def display_analyze_by_genre(df):
-    """Displays the analysis of audio features by music genre."""
-    st.subheader("🎼 Genre-Based Analysis")
-    genre_tabs = st.tabs(["Pop", "Rock", "EDM", "Rap", "Latin", "R&B"])
-
+    st.subheader("🎶 Genre-Based Analysis")
     genres = ["pop", "rock", "edm", "rap", "latin", "r&b"]
-
+    genre_tabs = st.tabs([g.capitalize() for g in genres])
+    
     for genre, tab in zip(genres, genre_tabs):
         with tab:
             genre_data = df[df["playlist_genre"] == genre]
             mean_values = genre_data[['energy', 'tempo', 'loudness', 'danceability']].mean()
-            mean_df = pd.DataFrame(mean_values).T
-
-            st.write(f"### Average values for {genre.capitalize()} genre")
-            st.dataframe(mean_df)
-
+            st.dataframe(pd.DataFrame(mean_values).T)
 
 def plot_genre_distribution(df):
     """Displays an interactive bar chart of song distribution by genre with a year filter and percentages."""
@@ -103,14 +105,14 @@ def plot_genre_distribution(df):
                  color_continuous_scale="blues")
     st.plotly_chart(fig)
 
+
 def display_analyze_audio(df):
-    """Displays the audio analysis section with interactive visualizations."""
     st.title("📊 Audio Characteristics Analysis")
-    analysis_choice = st.selectbox("Choose an option:", ["Genre Analysis", "Evolution Analysis", "Visualizations"])
+    analysis_choice = st.selectbox("Choose an option:", ["Genre Analysis", "Top 5 Analysis", "Visualizations"])
     
     if analysis_choice == "Genre Analysis":
-        plot_genre_distribution(df)
-    elif analysis_choice == "Evolution Analysis":
-        plot_song_evolution(df)
+        display_analyze_by_genre(df)
+    elif analysis_choice == "Top 5 Analysis":
+        display_analyze_top_5(df)
     elif analysis_choice == "Visualizations":
         plot_genre_distribution(df)
