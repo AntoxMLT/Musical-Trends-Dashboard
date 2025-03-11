@@ -44,6 +44,8 @@ def display_top_by_genre():
     """Displays the top songs by genre from the dataset with a year filter."""
     st.subheader("Top Songs by Genre")
     df = load_data("../data/spotify_songs.csv")
+    df = df.drop_duplicates(subset=["track_name", "track_artist"])
+
     genres = df["playlist_genre"].unique().tolist()
     selected_genre = st.selectbox("Choose a genre:", genres)
     years = [2018, 2019, 2020]
