@@ -4,62 +4,45 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import plotly.express as px
 
-# Fonction pour analyser le top 5
-
 def display_analyze_top_5(df):
+    """displays the top 5 songs analysis per year."""
     st.subheader("🌍 Top 5 Analysis")
     tabs = st.tabs(["2020", "2019", "2018"])
-    
-    top_songs = {
-        "2020": [
-            ("Blinding Lights", "The Weeknd"),
-            ("Dance Monkey", "Tones and I"),
-            ("The Box", "Roddy Ricch"),
-            ("Roses - Imanbek Remix", "SAINt JHN"),
-            ("Don't Start Now", "Dua Lipa")
-        ],
-        "2019": [
-            ("Señorita", "Shawn Mendes"),
-            ("bad guy", "Billie Eilish"),
-            ("Sunflower - Spider-Man: Into the Spider-Verse", "Post Malone"),
-            ("7 rings", "Ariana Grande"),
-            ("Old Town Road - Remix", "Lil Nas X")
-        ],
-        "2018": [
-            ("God's Plan", "Drake"),
-            ("SAD!", "XXXTENTACION"),
-            ("rockstar (feat. 21 Savage)", "Post Malone"),
-            ("Psycho (feat. Ty Dolla $ign)", "Post Malone"),
-            ("In My Feelings", "Drake")
-        ]
-    }
-    
+
     yearly_averages = []
-    
-    for year, tab in zip(top_songs.keys(), tabs):
+
+    for year, tab in zip([2020, 2019, 2018], tabs):
         with tab:
-            filtered_df = df.drop_duplicates(subset=["track_name", "track_artist"])
-            filtered_df = filtered_df[filtered_df[['track_name', 'track_artist']].apply(tuple, axis=1).isin(top_songs[year])]
-            ranking_order = {song[0]: idx + 1 for idx, song in enumerate(top_songs[year])}
-            filtered_df["Ranking"] = filtered_df["track_name"].map(ranking_order)
-            filtered_df_sorted = filtered_df.sort_values(by="Ranking").reset_index(drop=True)
-            
+            # Filter by year
+            df_filtered = df[df["playlist_year"] == year]
+            df_filtered = df_filtered.drop_duplicates(subset=["track_name", "track_artist"])
+            # Select 5 most popular songs
+            top_songs = df_filtered.nlargest(5, "track_popularity")[["track_name", "track_artist", "tempo", "energy", "loudness", "danceability"]]
+
+            # Add a ranking column
+            top_songs = top_songs.reset_index(drop=True)
+            top_songs.index = top_songs.index + 1  # start at 1
+            top_songs.insert(0, "Ranking", top_songs.index)
+
             st.write(f"### 🌍 Top 5 Global {year}")
-            st.dataframe(filtered_df_sorted[['Ranking', 'track_name', 'track_artist', 'tempo', 'energy', 'loudness', 'danceability']])
-            
-            mean_values = filtered_df_sorted[['energy', 'danceability', 'tempo']].mean()
-            
+            st.dataframe(top_songs)
+
+            # Calculate the averages of the audio features
+            mean_values = top_songs[['energy', 'danceability', 'tempo']].mean()
+
             for col in ["energy", "tempo", "danceability"]:
                 if st.checkbox(f"Show average {col.capitalize()}", key=f"{col}_{year}"):
                     st.write(f"Average {col} for {year}: {mean_values[col]:.2f}")
-            
+
             yearly_averages.append({"year": int(year), **mean_values.to_dict()})
-    
+
+    # Convertir en DataFrame et afficher les évolutions
     averages_df = pd.DataFrame(yearly_averages)
     plot_evolution(averages_df)
     plot_tempo_evolution(averages_df)
 
 def plot_evolution(averages_df):
+    """Displays a line chart of energy and danceability evolution."""
     fig = px.line(
         averages_df.sort_values(by="year"), x="year", y=["energy", "danceability"],
         title="Evolution of Energy and Danceability", markers=True
@@ -67,11 +50,13 @@ def plot_evolution(averages_df):
     st.plotly_chart(fig, use_container_width=True)
 
 def plot_tempo_evolution(averages_df):
+    """Displays a line chart of tempo evolution over the years."""
     fig = px.line(
         averages_df.sort_values(by="year"), x="year", y="tempo",
         title="Evolution of Tempo (BPM)", markers=True
     )
     st.plotly_chart(fig, use_container_width=True)
+
 
 def display_analyze_by_genre(df):
     st.subheader("🎶 Genre-Based Analysis")
