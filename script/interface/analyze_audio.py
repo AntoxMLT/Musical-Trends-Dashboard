@@ -93,11 +93,11 @@ def plot_genre_distribution(df):
 
 def display_analyze_audio(df):
     st.title("📊 Audio Characteristics Analysis")
-    analysis_choice = st.selectbox("Choose an option:", ["Genre Analysis", "Top 5 Analysis", "Visualizations"])
+    analysis_choice = st.selectbox("Choose an option:", ["Genre Analysis", "Top 5 Analysis", "Song Distribution by Genre"])
     
     if analysis_choice == "Genre Analysis":
         display_analyze_by_genre(df)
     elif analysis_choice == "Top 5 Analysis":
         display_analyze_top_5(df)
-    elif analysis_choice == "Visualizations":
+    elif analysis_choice == "Song Distribution by Genre":
         plot_genre_distribution(df)
