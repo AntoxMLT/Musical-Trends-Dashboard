@@ -4,11 +4,11 @@ import streamlit as st
 
 
 def load_data(file_path):
-    """Load Spotify songs dataset."""
+    """Load Spotify songs dataset and convert date."""
     file_path = "../data/spotify_songs.csv"
     df = pd.read_csv(file_path)
     
-    # Convertir la date en type datetime et extraire l'année
+    # Convert date to extract the year
     df["track_album_release_date"] = pd.to_datetime(df["track_album_release_date"], errors='coerce')
     df["playlist_year"] = df["track_album_release_date"].dt.year
     
