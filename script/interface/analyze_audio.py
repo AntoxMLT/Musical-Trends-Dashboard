@@ -36,7 +36,7 @@ def display_analyze_top_5(df):
 
             yearly_averages.append({"year": int(year), **mean_values.to_dict()})
 
-    # Convertir en DataFrame et afficher les évolutions
+    # convert into dataframe
     averages_df = pd.DataFrame(yearly_averages)
     plot_evolution(averages_df)
     plot_tempo_evolution(averages_df)
