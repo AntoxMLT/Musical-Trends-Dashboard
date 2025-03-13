@@ -3,7 +3,13 @@ import pandas as pd
 from functions.data_processing import load_data
 
 def display_top_artists():
-    """Displays the top artists from the dataset with a year filter."""
+    """
+    Displays the top 5 artists based on average track popularity for a selected year.
+    
+    The user selects a year from a dropdown menu, and the function filters the dataset
+    accordingly. It then computes the top 5 artists with the highest average track popularity.
+    The results are displayed in a table format using Streamlit.
+    """
     st.subheader("Top Artists")
     df = load_data("../data/spotify_songs.csv")
     years = [2018, 2019, 2020]
@@ -15,20 +21,26 @@ def display_top_artists():
     df_artists = df_artists.reset_index(drop=True)  # Reset the index
     df_artists.index = df_artists.index + 1  # Start the index at 1
 
-    st.dataframe(df_artists)  # print result
+    st.dataframe(df_artists)  # Display results in a table
 
 def display_top_songs():
-    """Displays the top songs from the dataset with a year filter."""
+    """
+    Displays the top 5 most popular songs for a selected year.
+    
+    The user selects a year from a dropdown menu, and the function filters the dataset.
+    It then identifies and lists the 5 most popular songs, ensuring there are no duplicate
+    song-artist pairs. The final list is displayed as a table.
+    """
     st.subheader("Most Popular Songs")
     df = load_data("../data/spotify_songs.csv")
     years = [2018, 2019, 2020]
     selected_year = st.selectbox("Choose a year:", years) 
     df_filtered = df[df["playlist_year"] == selected_year]
 
-    # drop duplicates to avoid repetition
+    # Remove duplicates to avoid repetition
     df_filtered = df_filtered.drop_duplicates(subset=["track_name", "track_artist"])
 
-    # Select only "track_name" and "track_artist" (Popularity column removed)
+    # Select the 5 most popular songs
     top_songs = df_filtered.nlargest(5, "track_popularity")[["track_name", "track_artist"]]
     
     df_songs = top_songs.rename(columns={
@@ -38,10 +50,16 @@ def display_top_songs():
     df_songs = df_songs.reset_index(drop=True)  # Reset the index
     df_songs.index = df_songs.index + 1  # Start the index at 1
 
-    st.dataframe(df_songs)  # print result
+    st.dataframe(df_songs)  # Display results in a table
 
 def display_top_by_genre():
-    """Displays the top songs by genre from the dataset with a year filter."""
+    """
+    Displays the top 10 songs within a selected genre and year based on popularity.
+    
+    The user selects a genre and a year from dropdown menus. The function then filters
+    the dataset accordingly and selects the top 10 most popular songs within that genre.
+    The final list is displayed in a table.
+    """
     st.subheader("Top Songs by Genre")
     df = load_data("../data/spotify_songs.csv")
     df = df.drop_duplicates(subset=["track_name", "track_artist"])
@@ -56,14 +74,20 @@ def display_top_by_genre():
     df_genre_songs = top_songs_by_genre.rename(columns={
         "track_name": "Song",
         "track_artist": "Artist",
-        })
+    })
     df_genre_songs = df_genre_songs.reset_index(drop=True)  # Reset the index
     df_genre_songs.index = df_genre_songs.index + 1  # Start the index at 1
 
-    st.dataframe(df_genre_songs)  # print result
+    st.dataframe(df_genre_songs)  # Display results in a table
 
 def display_explore_top():
-    """Displays the top explorer section and calls the appropriate function based on user choice."""
+    """
+    Displays the top exploration section where users can choose between
+    viewing top artists, top songs, or top songs by genre.
+    
+    The function provides a selection menu that allows users to navigate
+    between the different top categories and displays the corresponding results.
+    """
     st.title("Explore a Top")
     top_choice = st.selectbox("Choose a top:", ["Top Artists", "Top Songs", "Top Songs by Genre"])
     

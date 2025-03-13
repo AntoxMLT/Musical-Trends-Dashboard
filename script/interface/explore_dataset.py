@@ -3,12 +3,14 @@ from functions.data_processing import load_data, filter_songs
 from interface.explore_top import display_explore_top
 from interface.analyze_audio import display_analyze_audio
 
-
-
-
 def display_explore_dataset():
-    """Handles dataset exploration, sidebar menu, and homepage."""
-
+    """
+    Manages the dataset exploration interface, including navigation via a sidebar menu.
+    
+    This function loads the dataset and provides a sidebar menu allowing users to choose between
+    exploring the dataset, analyzing top songs/artists, or analyzing audio features. Based on the
+    user's choice, the corresponding display function is called.
+    """
     # Load data
     df_songs = load_data("../data/spotify_songs.csv")
 
@@ -28,12 +30,18 @@ def display_explore_dataset():
     elif sidebar_choice == "Analyze Audio Features":
         display_analyze_audio(df_songs)
 
-
 def display_home(df):
-    """Displays the home page with song search and dataset description."""
+    """
+    Displays the home page with a song search feature and dataset description.
+    
+    - Allows users to search for songs by name or artist.
+    - Provides an overview of dataset variables, explaining key attributes like energy, loudness, tempo, and danceability.
+    - Shows the total number of tracks available in the dataset.
+    """
     st.title("🎵 Melodic Explorer 🎵")
     st.write(
-        "Welcome to the 'Melodic Explorer' music tool. You can search for a song to get details on its musical characteristics.")
+        "Welcome to the 'Melodic Explorer' music tool. You can search for a song to get details on its musical characteristics."
+    )
 
     # Search box
     search_query = st.text_input("🔍 Enter a song name or an artist:")
@@ -41,8 +49,7 @@ def display_home(df):
         results = filter_songs(df, search_query)
         if not results.empty:
             st.write(f"### 🎧 Results for '{search_query}'")
-            st.dataframe(results[['track_name', 'track_artist', 'track_album_name', 'energy', 'loudness', 'tempo',
-                                  'danceability']])
+            st.dataframe(results[['track_name', 'track_artist', 'track_album_name', 'energy', 'loudness', 'tempo', 'danceability']])
         else:
             st.write("❌ No results found. Please enter a new search.")
 
@@ -51,12 +58,10 @@ def display_home(df):
     st.write("- 🎼 **track_name**: Name of the song")
     st.write("- 🎤 **track_artist**: Name of the artist performing the song")
     st.write("- 💿 **track_album_name**: Name of the album")
-    st.write(
-        "- ⚡ **energy**: Perceived intensity of a song, based on factors like sound volume, dynamics, and instrumental density")
+    st.write("- ⚡ **energy**: Perceived intensity of a song, based on factors like sound volume, dynamics, and instrumental density")
     st.write("- 🔊 **loudness**: Overall sound intensity of a track in decibels (dB)")
     st.write("- 🎵 **tempo**: Speed of the song in beats per minute (BPM), representing its overall rhythm")
-    st.write(
-        "- 💃 **danceability**: Score between 0 and 1 indicating how well a song is suited for dancing, based on tempo, rhythm stability, and beat regularity")
+    st.write("- 💃 **danceability**: Score between 0 and 1 indicating how well a song is suited for dancing, based on tempo, rhythm stability, and beat regularity")
 
     # General dataset info
     st.write("\n**ℹ️ About this tool**")

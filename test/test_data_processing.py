@@ -1,12 +1,10 @@
-
 import pytest
 import pandas as pd
-from script.functions.data_processing import load_data, filter_songs
-
+from script.functions.data_processing import load_data, filter_songs, validate_data
 
 def test_load_data_existing_file():
     """Test that load_data successfully loads an existing CSV file."""
-    df = load_data("data/spotify_songs.csv")  # Assure-toi que ce fichier existe pour le test
+    df = load_data("../data/spotify_songs.csv")  # Ensure this file exists for the test
     assert not df.empty, "The DataFrame should not be empty if the file exists"
 
 def test_load_data_nonexistent_file():
@@ -43,3 +41,13 @@ def test_filter_songs_not_found():
     result = filter_songs(df, "Nonexistent")
     assert result.empty, "No results should be returned for a non-existent search"
 
+def test_validate_data_non_empty():
+    """Test that validate_data returns True for a non-empty DataFrame."""
+    data = {"track_name": ["Song A"], "track_artist": ["Artist X"]}
+    df = pd.DataFrame(data)
+    assert validate_data(df) == True, "Validation should pass for non-empty DataFrame"
+
+def test_validate_data_empty():
+    """Test that validate_data returns False for an empty DataFrame."""
+    df = pd.DataFrame()
+    assert validate_data(df) == False, "Validation should fail for empty DataFrame"
