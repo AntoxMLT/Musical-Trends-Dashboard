@@ -42,12 +42,9 @@ def display_analyze_top_5(df):
                     st.write(f"Average {col} for {year}: {mean_values[col]:.2f}")
             
             yearly_averages.append({"year": int(year), **mean_values.to_dict()})
-<<<<<<< HEAD
     
-=======
 
     # convert into dataframe
->>>>>>> 5af2f99a2f77a6b8c822644dd25fdb83ba195b8f
     averages_df = pd.DataFrame(yearly_averages)
     plot_evolution(averages_df)
     plot_tempo_evolution(averages_df)
