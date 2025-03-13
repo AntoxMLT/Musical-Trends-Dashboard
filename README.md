@@ -43,7 +43,8 @@ It is under license Creative Commons Zero v1.0 Universal
 # **Repository structure**
 
 📂 data/ : contains the dataset in .csv format 
-📂 src/ : contains the algorithm script
+
+📂 script/ : contains python scripts of the app
 
 # **Team**
 
