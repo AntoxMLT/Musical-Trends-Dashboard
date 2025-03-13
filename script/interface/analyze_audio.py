@@ -92,6 +92,7 @@ def plot_genre_distribution(df):
 
 
 def display_analyze_audio(df):
+    """Displays the audio analyze section and calls the appropriate function based on user choice."""
     st.title("📊 Audio Characteristics Analysis")
     analysis_choice = st.selectbox("Choose an option:", ["Genre Analysis", "Top 5 Analysis", "Song Distribution by Genre"])
     
