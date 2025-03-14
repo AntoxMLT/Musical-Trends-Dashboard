@@ -42,13 +42,25 @@ It is under license Creative Commons Zero v1.0 Universal
 
 # **Repository structure**
 
-📂 data/ : contains the dataset in .csv format 
+📂 .idea/ : 
 
-📂 script/ : contains python scripts of the app
+📂 data/ : Contains the datasets used for the project.
 
-# **Team**
+📂 docs/ : 
 
-- Antonin MOUILLET 
+📂 script/ : Contains Python scripts for various project stages.
+
+📂 test/ : 
+
+📄 README.md : A document describing the project's organization and usage.
+
+# **Authors**
+
+This project was developed by 4 students from the “Statistique pour l'Evaluation et la Prévision” (SEP) master's program at the University of Reims Champagne-Ardenne (class of 2024-2025).
+
+The contributors to this project are identified below :
+
+- Antonin MOUILLET
 - Jean-Marc OUATTARA 
 - Séphora MOSBAH 
 - Simon MALHEY 
