@@ -1,9 +1,9 @@
 # 🎵**Melodic Explorer** 🎵
 
-**Course :** SEP0803 - Management de projets digitaux 
-
 # 📌 **Project** 
-Algorithm that can allow you to explore audio caracteristics of your favorites artists and tracks (tempo, danceability, genre, key, album name etc...)
+Melodic Explorer is a tool that can allow you to explore audio caracteristics of your favorites artists and tracks!
+
+**Key Features**
 
 - [x] **Feature 1** (1st sprint, 02/13/2025) - The user can browse a track by it's artist name ou track name and shows the audio caracteristics of the track.
 - [x] **Feature 2** (2nd sprint, 02/27/2025) - The algorithm can allow you to see the artist Top 5 or songs from 2018 to 2020 and also analyse every genre (Rock, Pop, EDM, Rap, Latin)
@@ -38,32 +38,28 @@ Algorithm that can allow you to explore audio caracteristics of your favorites a
 
 You can find the dataset here : https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-01-21
 
-It is under license Creative Commons Zero v1.0 Universal
+The dataset is under license Creative Commons Zero v1.0 Universal
 
 # **Repository structure**
 
 **📂 `.idea/`** : 
 
 
-**📂 `script/`** : Contains Python scripts for various project stages. 
-
+**📂 `script/`** : Contains Python scripts for various project stages.  
 
 **📂 `data/`** : Contains the datasets used for the project.
-- **`spotify_songs.csv`** : raw dataset 
+- **`spotify_songs.csv`** : raw dataset  
 
-
-**📂 `docs/`** : Includes documentation related to the project 
-- **`rapport_projet_digitaux.pdf`** : 
-
+**📂 `docs/`** : Includes documentation related to the project
+- **`rapport_projet_digitaux.pdf`** :  
 
 **📂 `test/`** : Contains unit tests to ensure code reliability and robustness. 
 
-
 **📄 `README.md`** : A document describing the project's organization and usage. 
- 
 
 
-# **Authors**
+
+# **Authors 🤝**
 
 This project was developed by 4 students from the “Statistique pour l'Evaluation et la Prévision” (SEP) master's program at the University of Reims Champagne-Ardenne (class of 2024-2025).
 
