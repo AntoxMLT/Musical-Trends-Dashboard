@@ -46,11 +46,11 @@ It is under license Creative Commons Zero v1.0 Universal
 
 **📂 `script/`** : Contains Python scripts for various project stages. 
 
-**📂 `data/`** : Contains the datasets used for the project. 
-    -**`spotify_songs.csv`** : raw dataset 
+**📂 `data/`** : Contains the datasets used for the project.
+        -**`spotify_songs.csv`** : raw dataset 
 
-**📂 `docs/`** : Includes documentation related to the project  
-    -**`rapport_projet_digitaux.pdf`** : 
+**📂 `docs/`** : Includes documentation related to the project 
+        -**`rapport_projet_digitaux.pdf`** : 
 
 **📂 `test/`** : Contains unit tests to ensure code reliability and robustness. 
 
