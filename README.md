@@ -42,17 +42,19 @@ It is under license Creative Commons Zero v1.0 Universal
 
 # **Repository structure**
 
-📂 .idea/ : 
+**📂 `.idea/`** : 
 
-📂 data/ : Contains the datasets used for the project.
+**📂 `script/`** : Contains Python scripts for various project stages.
+    -
+**📂 `data/`** : Contains the datasets used for the project.
+    -**`spotify_songs.csv`** : raw dataset
 
-📂 docs/ : 
+**📂 `docs/`** : Includes documentation related to the project.
+    -**`rapport_projet_digitaux.pdf`** : 
+    -
+**📂 `test/`** : Contains unit tests to ensure code reliability and robustness.
 
-📂 script/ : Contains Python scripts for various project stages.
-
-📂 test/ : 
-
-📄 README.md : A document describing the project's organization and usage.
+**📄 `README.md`** : A document describing the project's organization and usage.
 
 # **Authors**
 
