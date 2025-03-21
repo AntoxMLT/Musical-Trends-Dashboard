@@ -3,6 +3,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 import plotly.express as px
+from constante import years
 
 def display_analyze_top_5(df):
     """
@@ -95,7 +96,6 @@ def plot_genre_distribution(df):
     - A horizontal bar chart is generated to visualize the genre distribution.
     """
     st.subheader("🎵 Song Distribution by Genre")
-    years = [2018, 2019, 2020]
     selected_year = st.selectbox("Choose a year:", years)
     
     df_filtered = df[df["playlist_year"] == selected_year]
