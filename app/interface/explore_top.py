@@ -10,10 +10,9 @@ def display_top_artists():
     The user selects a year from a dropdown menu, and the function filters the dataset
     accordingly. It then computes the top 5 artists with the highest average track popularity.
     The results are displayed in a table format using Streamlit.
-    
     Parameters: dataframe
     
-    Returns: Character : artist name
+    Returns: dataframe[str]
     """
     st.subheader("Top Artists")
     df = load_data("../data/spotify_songs.csv")
@@ -36,7 +35,7 @@ def display_top_songs():
     song-artist pairs. The final list is displayed as a table.
     Parameters: dataframe
     
-    Returns: Character : artist and song name
+    Returns: dataframe[str]
     """
     st.subheader("Most Popular Songs")
     df = load_data("../data/spotify_songs.csv")
@@ -67,7 +66,7 @@ def display_top_by_genre():
     The final list is displayed in a table.
     Parameters: dataframe
     
-    Returns: Character : song name
+    Returns: dataframe[str]
     """
     st.subheader("Top Songs by Genre")
     df = load_data("../data/spotify_songs.csv")
