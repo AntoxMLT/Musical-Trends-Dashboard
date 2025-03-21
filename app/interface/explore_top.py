@@ -65,7 +65,6 @@ def display_top_by_genre():
 
     genres = df["playlist_genre"].unique().tolist()
     selected_genre = st.selectbox("Choose a genre:", genres)
-    years = [2018, 2019, 2020]
     selected_year = st.selectbox("Choose a year:", years)
     
     top_songs_by_genre = df[(df["playlist_genre"] == selected_genre) & (df["playlist_year"] == selected_year)]
