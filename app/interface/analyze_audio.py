@@ -14,6 +14,9 @@ def display_analyze_top_5(df):
     - Displays a ranking of the top 5 songs for each year along with relevant audio features.
     - Calculates and optionally displays the average energy, tempo, and danceability for each year.
     - Generates line charts to visualize the evolution of these audio features over time.
+    Parameters: dataframe
+    
+    Returns: dataframe[str, float]
     """
     st.subheader("🌍 Top 5 Analysis")
     tabs = st.tabs(["2020", "2019", "2018"])
@@ -53,6 +56,9 @@ def display_analyze_top_5(df):
 def plot_evolution(averages_df):
     """
     Generates and displays a line chart visualizing the evolution of energy and danceability over the years.
+    Parameters: dataframe
+    
+    Returns: plot
     """
     fig = px.line(
         averages_df.sort_values(by="year"), x="year", y=["energy", "danceability"],
@@ -63,6 +69,9 @@ def plot_evolution(averages_df):
 def plot_tempo_evolution(averages_df):
     """
     Generates and displays a line chart showing how the tempo (BPM) evolved over the years.
+    Parameters: dataframe
+    
+    Returns: plot
     """
     fig = px.line(
         averages_df.sort_values(by="year"), x="year", y="tempo",
@@ -76,6 +85,9 @@ def display_analyze_by_genre(df):
     
     - Users can select from predefined genres (pop, rock, edm, rap, latin, r&b).
     - Computes and displays average values for energy, tempo, loudness, and danceability for each genre.
+    Parameters: dataframe
+    
+    Returns: dataframe[float]
     """
     st.subheader("🎶 Genre-Based Analysis")
     genres = ["pop", "rock", "edm", "rap", "latin", "r&b"]
@@ -94,6 +106,9 @@ def plot_genre_distribution(df):
     - Users can select a year (2018-2020).
     - The function calculates the number of songs per genre and displays their percentages.
     - A horizontal bar chart is generated to visualize the genre distribution.
+    Parameters: dataframe
+    
+    Returns: plot
     """
     st.subheader("🎵 Song Distribution by Genre")
     selected_year = st.selectbox("Choose a year:", years)
