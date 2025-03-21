@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 from functions.data_processing import load_data
+from interface.constante import years
 
 def display_top_artists():
     """
@@ -12,7 +13,6 @@ def display_top_artists():
     """
     st.subheader("Top Artists")
     df = load_data("../data/spotify_songs.csv")
-    years = [2018, 2019, 2020]
     selected_year = st.selectbox("Choose a year:", years)
     df_filtered = df[df["playlist_year"] == selected_year]
     
@@ -33,7 +33,6 @@ def display_top_songs():
     """
     st.subheader("Most Popular Songs")
     df = load_data("../data/spotify_songs.csv")
-    years = [2018, 2019, 2020]
     selected_year = st.selectbox("Choose a year:", years) 
     df_filtered = df[df["playlist_year"] == selected_year]
 
