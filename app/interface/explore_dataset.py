@@ -2,6 +2,7 @@ import streamlit as st
 from functions.data_processing import load_data, filter_songs
 from interface.explore_top import display_explore_top
 from interface.analyze_audio import display_analyze_audio
+from interface.analyze_lyrics import display_analyze_lyrics
 
 def display_explore_dataset():
     """
@@ -18,7 +19,7 @@ def display_explore_dataset():
     st.sidebar.header("Menu")
     sidebar_choice = st.sidebar.selectbox(
         "What would you like to do?",
-        ["Explore Dataset", "Explore a Top", "Analyze Audio Features"],
+        ["Explore Dataset", "Explore a Top", "Analyze Audio Features", "Analyze Lyrics"],
         index=0  # Home is selected by default
     )
 
@@ -29,6 +30,9 @@ def display_explore_dataset():
         display_explore_top()
     elif sidebar_choice == "Analyze Audio Features":
         display_analyze_audio(df_songs)
+    elif sidebar_choice =="Analyze Lyrics":
+        display_analyze_lyrics(df_songs)
+    
 
 def display_home(df):
     """
