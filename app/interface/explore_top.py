@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 from functions.data_processing import load_data
+from interface.constante import years
 
 def display_top_artists():
     """
@@ -9,10 +10,12 @@ def display_top_artists():
     The user selects a year from a dropdown menu, and the function filters the dataset
     accordingly. It then computes the top 5 artists with the highest average track popularity.
     The results are displayed in a table format using Streamlit.
+    Parameters: dataframe
+    
+    Returns: dataframe[str]
     """
     st.subheader("Top Artists")
     df = load_data("../data/spotify_songs.csv")
-    years = [2018, 2019, 2020]
     selected_year = st.selectbox("Choose a year:", years)
     df_filtered = df[df["playlist_year"] == selected_year]
     
@@ -30,10 +33,12 @@ def display_top_songs():
     The user selects a year from a dropdown menu, and the function filters the dataset.
     It then identifies and lists the 5 most popular songs, ensuring there are no duplicate
     song-artist pairs. The final list is displayed as a table.
+    Parameters: dataframe
+    
+    Returns: dataframe[str]
     """
     st.subheader("Most Popular Songs")
     df = load_data("../data/spotify_songs.csv")
-    years = [2018, 2019, 2020]
     selected_year = st.selectbox("Choose a year:", years) 
     df_filtered = df[df["playlist_year"] == selected_year]
 
@@ -59,6 +64,9 @@ def display_top_by_genre():
     The user selects a genre and a year from dropdown menus. The function then filters
     the dataset accordingly and selects the top 10 most popular songs within that genre.
     The final list is displayed in a table.
+    Parameters: dataframe
+    
+    Returns: dataframe[str]
     """
     st.subheader("Top Songs by Genre")
     df = load_data("../data/spotify_songs.csv")
@@ -66,7 +74,6 @@ def display_top_by_genre():
 
     genres = df["playlist_genre"].unique().tolist()
     selected_genre = st.selectbox("Choose a genre:", genres)
-    years = [2018, 2019, 2020]
     selected_year = st.selectbox("Choose a year:", years)
     
     top_songs_by_genre = df[(df["playlist_genre"] == selected_genre) & (df["playlist_year"] == selected_year)]
