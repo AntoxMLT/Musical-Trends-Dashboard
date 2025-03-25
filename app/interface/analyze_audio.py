@@ -99,6 +99,42 @@ def display_analyze_by_genre(df):
             mean_values = genre_data[['energy', 'tempo', 'loudness', 'danceability']].mean()
             st.dataframe(pd.DataFrame(mean_values).T)
 
+def display_analyze_duration_by_genre(df):
+    """
+    Displays an analysis of song duration by genre with a dynamic selection.
+    
+    - Users can select from predefined genres.
+    - Shows a Plotly line chart for the evolution of duration in milliseconds by year.
+    """
+
+    genres = df["playlist_genre"].unique()
+    
+    genre_tabs = st.tabs([g.capitalize() for g in genres])
+    
+    for genre, tab in zip(genres, genre_tabs):
+        with tab:
+            genre_data = df[df["playlist_genre"] == genre]
+            
+            duration_by_year = (
+                genre_data.groupby("playlist_year")["duration_ms"].mean().reset_index()
+            )
+            
+            duration_by_year = duration_by_year.rename(
+                columns={"playlist_year": "Year", "duration_ms": "duration (in milliseconds)"}
+            )
+            duration_by_year["Year"] = duration_by_year["Year"].round().astype(int)  # Convertir en entier
+            
+            fig = px.line(
+                duration_by_year,
+                x="Year",
+                y="duration (in milliseconds)",
+                title=f"📈 Evolution of {genre.capitalize()} songs duration",
+                labels={"Year": "Year", "duration (in milliseconds)": "Duration in milliseconds"},
+                markers=True
+            )
+            
+            st.plotly_chart(fig)
+
 def plot_genre_distribution(df):
     """
     Displays an interactive bar chart showing the distribution of songs by genre for a selected year.
@@ -142,6 +178,7 @@ def display_analyze_audio(df):
     
     if analysis_choice == "Genre Analysis":
         display_analyze_by_genre(df)
+        display_analyze_duration_by_genre(df)
     elif analysis_choice == "Top 5 Analysis":
         display_analyze_top_5(df)
     elif analysis_choice == "Visualizations":
