@@ -93,6 +93,7 @@ def display_home(df):
     st.write("- 🔊 **loudness**: Overall sound intensity of a track in decibels (dB)")
     st.write("- 🎵 **tempo**: Speed of the song in beats per minute (BPM), representing its overall rhythm")
     st.write("- 💃 **danceability**: Score between 0 and 1 indicating how well a song is suited for dancing, based on tempo, rhythm stability, and beat regularity")
+    st.write("- 🗣️ **lyrics**: lyrics of the song")
 
     # General dataset info
     st.write("\n**ℹ️ About this tool**")
