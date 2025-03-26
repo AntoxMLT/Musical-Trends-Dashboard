@@ -1,6 +1,6 @@
 import streamlit as st
 import pandas as pd
-from functions.data_processing import load_data
+from tools.data_processing import load_data
 from interface.constante import years
 
 def display_top_artists():

@@ -1,6 +1,6 @@
 import pytest
 import pandas as pd
-from script.functions.data_processing import load_data, filter_songs, validate_data
+from script.tools.data_processing import load_data, filter_songs, validate_data
 
 def test_load_data_existing_file():
     """Test that load_data successfully loads an existing CSV file."""

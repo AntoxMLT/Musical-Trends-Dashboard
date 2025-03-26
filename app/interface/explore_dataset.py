@@ -1,5 +1,5 @@
 import streamlit as st
-from functions.data_processing import load_data, filter_songs
+from tools.data_processing import load_data, filter_songs
 from interface.explore_top import display_explore_top
 from interface.analyze_audio import display_analyze_audio
 from interface.analyze_lyrics import display_analyze_lyrics
