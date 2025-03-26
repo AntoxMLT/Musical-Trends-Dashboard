@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 from tools.data_processing import load_data
-from interface.constante import years
+from interface.constants import years
 
 def display_top_artists():
     """
