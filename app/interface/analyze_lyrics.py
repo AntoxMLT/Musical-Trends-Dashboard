@@ -15,6 +15,13 @@ def clean_lyrics(text):
     - Converts to lowercase
     - Removes punctuation
     - Removes stopwords
+    parameter
+    -----------
+    str : text
+
+    return
+    --------------
+    str : text(cleaned)
     """
     if pd.isna(text):
         return ""
@@ -27,6 +34,14 @@ def clean_lyrics(text):
 def display_lyrics_analysis(df):
     """
     Streamlit interface for analyzing song lyrics.
+    parameters 
+    ------------
+    Dataframe
+    return
+    ------------
+    plot : Most Frequently Used Words
+     | 
+    Float : avg(words count)
     """
     st.title("📖 Song Lyrics Analysis")
     
