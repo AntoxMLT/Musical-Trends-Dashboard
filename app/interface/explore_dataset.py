@@ -4,6 +4,25 @@ from interface.explore_top import display_explore_top
 from interface.analyze_audio import display_analyze_audio
 from interface.analyze_lyrics import display_analyze_lyrics
 
+
+"""
+Set the page configuration for the Streamlit application.
+
+This configuration customizes the appearance of the Streamlit app by:
+- Setting the title of the browser tab to "Melodic Explorer".
+- Using a musical note emoji ("🎵") as the tab icon.
+- Centering all elements of the layout within the page.
+
+Returns:
+    None
+"""
+
+st.set_page_config(
+    page_title ="Melodic Explorer",
+    page_icon="🎵",
+    layout="centered"
+)
+
 def display_explore_dataset():
     """
     Manages the dataset exploration interface, including navigation via a sidebar menu.
