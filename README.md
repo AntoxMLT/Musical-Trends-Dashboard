@@ -6,20 +6,21 @@ Melodic Explorer is a tool that can allow you to explore audio caracteristics of
 **Key Features**
 
 - [x] **Feature 1** (1st sprint, 02/13/2025) - The user can browse a track by it's artist name ou track name and shows the audio caracteristics of the track.
-- [x] **Feature 2** (2nd sprint, 02/27/2025) - The algorithm can allow you to see the artist Top 5 or songs from 2018 to 2020 and also analyse every genre (Rock, Pop, EDM, Rap, Latin)
-
+- [x] **Feature 2** (2nd sprint, 02/27/2025) - The algorithm allows you to see the artist Top 5 or songs from 2018 to 2020 and also analyse every genre (Rock, Pop, EDM, Rap, Latin)
+- [x] **Feature 3** (3rd sprint, 03/13/2025) - The algorithm allows you to explore the top tracks by genre and visualize the distribution of popular songs by genre. 
+- [x] **Feature 4** (Last sprint, 03/27/2025) - The algorithm allows you to analyze the most represented lyrics by genre and/or artist and display several visualisations
 # How to Launch the Interface 🚀
 
 To launch the user interface and start exploring music trends, follow these steps:
 
 - [x] Clone the Repository:
 
-git clone git@gitlab-mi.univ-reims.fr:mosb0002/management-projet-digitaux.git
+git clone https://gitlab-mi.univ-reims.fr/mosb0002/management-projet-digitaux.git
 
 - [x] Install Dependencies:
 
-pip install streamlit
-pip install nltk
+- pip install streamlit
+- pip install nltk
 
 - [x] Place yourself in the path of your file
 
