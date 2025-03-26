@@ -41,6 +41,14 @@ def display_home(df):
     - Allows users to search for songs by name or artist.
     - Provides an overview of dataset variables, explaining key attributes like energy, loudness, tempo, and danceability.
     - Shows the total number of tracks available in the dataset.
+    parameters
+    ------------
+    dataframe
+    returns
+    ------------
+    dataframe[str,float]
+    str : track_name, track_artist, track_album_name
+    float : energy, loudness, tempo, danceability
     """
     st.title("🎵 Melodic Explorer 🎵")
     st.write(
