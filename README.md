@@ -75,7 +75,7 @@ The dataset is under license Creative Commons Zero v1.0 Universal
 - **`spotify_songs.csv`** : raw dataset  
 
 **📂 `docs/`** : Includes documentation related to the project
-- **`rapport_projet_digitaux.pdf`** :  
+- **`rapport_mpd_grp1_melodic_explorer.pdf`** :  Melodic Explorer report in PDF format
 
 **📂 `test/`** : Contains unit tests to ensure code reliability and robustness.  
 
