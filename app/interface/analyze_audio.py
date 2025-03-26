@@ -73,9 +73,13 @@ def plot_evolution(averages_df):
     plot : Evolution of Energy and Danceability
     """
     fig = px.line(
-        averages_df.sort_values(by="year"), x="year", y=["energy", "danceability"],
-        title="Evolution of Energy and Danceability", markers=True
+        averages_df.sort_values(by="year"), 
+        x="year", 
+        y=["energy", "danceability"],
+        title="Evolution of Energy and Danceability", 
+        markers=True
     )
+    fig.update_xaxes(type='category') 
     st.plotly_chart(fig, use_container_width=True)
 
 def plot_tempo_evolution(averages_df):
@@ -88,13 +92,19 @@ def plot_tempo_evolution(averages_df):
     Returns
     -------------
     plot : Evolution of Tempo (BPM)
+    
     """
+    
     fig = px.line(
-        averages_df.sort_values(by="year"), x="year", y="tempo",
-        title="Evolution of Tempo (BPM)", markers=True
+        averages_df.sort_values(by="year"), 
+        x="year", 
+        y="tempo",
+        title="Evolution of Tempo (BPM)", 
+        markers=True
     )
+    fig.update_xaxes(type='category')  # Forcer les années comme catégories
     st.plotly_chart(fig, use_container_width=True)
-
+    
 def display_analyze_by_genre(df):
     """
     Displays an analysis of songs based on their genre.
