@@ -66,10 +66,10 @@ The dataset is under license Creative Commons Zero v1.0 Universal
 
 # **Repository structure**
 
-**📂 `.idea/`** : 
-
-
-**📂 `script/`** : Contains Python scripts for various project stages.  
+**📂 `app/`** : Contains Python scripts for various project stages.  
+- **`main.py`** : Core script enabling user interaction with the Melodic Explorer application 
+- **📂 `interface/`** : Includes several functions to load, validate, and filter the dataset. This allows the user to search for a song or an artist.
+- **📂 `tools/`** : A collection of scripts designed for performing statistical analysis and creating visualizations.     
 
 **📂 `data/`** : Contains the datasets used for the project.
 - **`spotify_songs.csv`** : raw dataset  
@@ -77,9 +77,11 @@ The dataset is under license Creative Commons Zero v1.0 Universal
 **📂 `docs/`** : Includes documentation related to the project
 - **`rapport_projet_digitaux.pdf`** :  
 
-**📂 `test/`** : Contains unit tests to ensure code reliability and robustness. 
+**📂 `test/`** : Contains unit tests to ensure code reliability and robustness.  
 
-**📄 `README.md`** : A document describing the project's organization and usage. 
+**📄 `README.md`** : A document describing the project's organization and usage.  
+
+**📄 `requirements.txt`** : Python packages needed to run the application. 
 
 
 
