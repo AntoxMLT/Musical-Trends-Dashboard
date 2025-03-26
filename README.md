@@ -19,8 +19,7 @@ git clone https://gitlab-mi.univ-reims.fr/mosb0002/management-projet-digitaux.gi
 
 - [x] Install Dependencies:
 
-- pip install streamlit
-- pip install nltk
+pip install -r requirements.txt
 
 - [x] Place yourself in the path of your file
 
