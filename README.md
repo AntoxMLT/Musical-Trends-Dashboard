@@ -13,6 +13,8 @@ Melodic Explorer is a tool that can allow you to explore audio caracteristics of
 
 To launch the user interface and start exploring music trends, follow these steps:
 
+**For Windows users, run any command below in CMD (not PowerShell)**
+
 - [x] Clone the Repository:
 
 git clone https://gitlab-mi.univ-reims.fr/mosb0002/management-projet-digitaux.git
