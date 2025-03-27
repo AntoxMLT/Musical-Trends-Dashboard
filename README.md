@@ -19,17 +19,17 @@ To launch the user interface and start exploring music trends, follow these step
 
 git clone https://gitlab-mi.univ-reims.fr/mosb0002/management-projet-digitaux.git
 
+- [x] Place yourself in the path of the main.py file (in app folder)
+
+cd management-projet-digitaux
+
 - [x] Install Dependencies:
 
 pip install -r requirements.txt
 
-- [x] Place yourself in the path of the main.py file (in app folder)
-
-cd "path-to-your-file"/
-
 - [x] Run the Application:
 
-streamlit run main.py
+streamlit ./app/main.py
 
 - [x] Access the Interface: with the URL provided in the terminal
 
