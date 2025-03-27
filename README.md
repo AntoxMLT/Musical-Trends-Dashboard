@@ -62,9 +62,11 @@ streamlit run main.py
 
 # **Dataset**
 
-You can find the dataset here : https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-01-21
+The original dataset comes from TidyTuesday, a weekly data project on GitHub organised by the Data Science Learning Community : https://github.com/rfordatascience/tidytuesday/blob/main/data/2020/2020-01-21/spotify_songs.csv. 
 
 The dataset is under license Creative Commons Zero v1.0 Universal
+
+This database was then supplemented by variables on lyrics and can be found here, this is the one we are using for this project : https://www.kaggle.com/datasets/imuhammad/audio-features-and-lyrics-of-spotify-songs
 
 # **Repository structure**
 
