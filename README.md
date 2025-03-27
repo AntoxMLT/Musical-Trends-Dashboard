@@ -23,7 +23,7 @@ git clone https://gitlab-mi.univ-reims.fr/mosb0002/management-projet-digitaux.gi
 
 pip install -r requirements.txt
 
-- [x] Place yourself in the path of your file
+- [x] Place yourself in the path of the main.py file (in app folder)
 
 cd "path-to-your-file"/
 
