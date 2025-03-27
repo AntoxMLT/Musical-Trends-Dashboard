@@ -33,6 +33,18 @@ streamlit ./app/main.py
 
 - [x] Access the Interface: with the URL provided in the terminal
 
+**Alternative way**
+
+- [x] Download the project in zip format :
+
+Go to Code => Download source code => zip
+
+- [x] On Windows open CMD and run
+
+cd "path of the app folder"
+
+streamlit run main.py
+
 # 📊 **Description of variables** 
 
 * `track_id` :  song unique ID ;
