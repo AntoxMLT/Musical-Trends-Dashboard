@@ -19,7 +19,7 @@ To launch the user interface and start exploring music trends, follow these step
 
 git clone https://gitlab-mi.univ-reims.fr/mosb0002/management-projet-digitaux.git
 
-- [x] Place yourself in the path of the main.py file (in app folder)
+- [x] Place yourself in the right path
 
 cd management-projet-digitaux
 
